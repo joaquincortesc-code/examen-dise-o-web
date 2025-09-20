@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" type="text/css" href="/static/css/estilosSuma.css">
+    <title>Calculo de Precio</title>
+</head>
+
+<body>
+<div class="container">
+    <h1>Calculo de Descuento</h1>
+    <form action="/calculodescedad" method="POST">
+        <label for="Nombre">Ingresa tu nombre :</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <br>
+        <label for="edad">Ingresa tu edad </label>
+        <input type="number" id="edad" name="edad" required>
+        <label for="cantidad">Ingresa la cantidad deseada </label>
+        <input type="number" id="cantidad" name="cantidad" required>
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+    {% if resultado %}
+    <div>
+        <p>Tu nombre es: {{nombre}}</p>
+        <p>Tu edad es: {{ edad }} años</p>
+        <p>Haz seleccionado {{ cantidad}} tarros de pintura para comprar</p>
+        <p>El subtotal es de ${{ subtotal}} y tu descuento de {{desc}}%</p>
+        <p> El total es de ${{resultado}} </p>
+
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
